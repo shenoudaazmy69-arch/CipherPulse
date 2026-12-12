@@ -1,0 +1,108 @@
+{
+  "nav": {
+    "home": "الرئيسية"
+  },
+  "decryption_time": "زمن فك التشفير:",
+  "hero": {
+    "badge": "7 خوارزميات • تنفيذ فعلي خطوة بخطوة • تحليل Shannon's Diffusion & Confusion",
+    "title_prefix": "معمل التشفير التفاعلي",
+    "title_accent": "للخوارزميات السبع",
+    "subtitle": "يجمع المعمل بين التنفيذ الفعلي للخوارزميات السبع وتحليل مبادئ شانون للانتشار (Diffusion / Avalanche) والتشويش (Confusion) لحظياً أمامك."
+  },
+  "categories": {
+    "all": "الكل (7)",
+    "classical": "التشفير الكلاسيكي (Classical Ciphers)",
+    "symmetric": "التشفير المتماثل (Symmetric Encryption)",
+    "asymmetric": "التشفير غير المتماثل (Asymmetric Encryption)",
+    "hashing": "التكامل والهاش (Integrity & Hashing)"
+  },
+  "home": {
+    "search_placeholder": "ابحث عن خوارزمية...",
+    "open_tool": "تشغيل",
+    "no_results": "لا توجد خوارزميات مطابقة للبحث."
+  },
+  "modes": {
+    "encrypt": "تشفير (Encrypt)",
+    "decrypt": "فك التشفير (Decrypt)",
+    "hash": "حساب الهاش (Hash)"
+  },
+  "workbench": {
+    "back": "العودة للرئيسية",
+    "input_panel": "لوحة الإدخال والإعدادات",
+    "output_panel": "النتيجة والمخرجات",
+    "key_box_title": "منطقة المفتاح والإعدادات",
+    "steps_panel": "الخطوات التفصيلية والحسابات",
+    "input_text": "النص المدخل (Plaintext / Ciphertext)",
+    "input_placeholder": "أدخل النص الأصلي أو النص المشفر هنا...",
+    "run": "تشغيل / Execute",
+    "running": "جارٍ التنفيذ...",
+    "sample_data": "⚡ مثال جاهز (Sample Data)",
+    "swap": "⇄ نقل للإدخال",
+    "copy": "📋 نسخ",
+    "copy_short": "نسخ",
+    "copied": "تم النسخ إلى الحافظة!",
+    "no_steps": "نفّذ الخوارزمية لعرض خطوات الحل بالتفصيل.",
+    "verify_match": "نجح التحقق: البصمة المدخلة مطابقة تماماً للهاش الناتج.",
+    "verify_mismatch": "فشل التحقق: البصمة المدخلة غير مطابقة للهاش الناتج."
+  },
+  "params": {
+    "shift": "مقدار الإزاحة (Shift: 0–25)",
+    "keyword": "الكلمة المفتاحية (Keyword)",
+    "matrix_size": "أبعاد المصفوفة",
+    "hill_key": "شبكة مصفوفة المفتاح (2×2 أو 3×3)",
+    "check_hill": "فحص صلاحية المصفوفة (Invertible mod 26)",
+    "des_key": "المفتاح (8 بايت أو 16 Hex)",
+    "aes_key": "المفتاح (نص أو Hex)",
+    "aes_key_size": "حجم المفتاح",
+    "cipher_mode": "الوضع (Mode)",
+    "iv": "متجه التهيئة (IV)",
+    "output_format": "صيغة العرض",
+    "generate_key": "🎲 مفتاح عشوائي",
+    "rsa_bits": "حجم البت للأعداد الأولية",
+    "rsa_gen": "🔑 توليد مفاتيح عشوائية (Generate Random Keys)",
+    "rsa_p": "العدد الأولي p",
+    "rsa_q": "العدد الأولي q",
+    "rsa_n": "المعامل n = p × q",
+    "rsa_phi": "دالة أويلر φ(n)",
+    "rsa_e": "الأس العام e",
+    "rsa_d": "الأس الخاص d",
+    "hash_variant": "نوع الهاش",
+    "compare_hash": "تحقق من مطابقة بصمة (اختياري)"
+  },
+  "metrics": {
+    "title": "تحليل الانتشار والتشويش (Shannon's Diffusion & Confusion)",
+    "no_baseline": "في انتظار النتيجة الأولى كـ Baseline",
+    "using_baseline": "الـ Baseline محفوظ — عدّل حرفاً في النص",
+    "reset_baseline": "↺ Reset Baseline",
+    "baseline_cleared": "تم إعادة ضبط الـ Baseline بنجاح.",
+    "change_rate": "نسبة الانتشار وتأثير الانهيار (Diffusion / Avalanche Effect)",
+    "relationship": "العلاقة الإحصائية والتشويش (Plaintext–Ciphertext Confusion)",
+    "bits_changed": "بت متغير",
+    "char_diff": "تغير الحروف",
+    "stat_corr": "ارتباط إحصائي",
+    "avalanche_hint": "أول تنفيذ يحفظ baselineCiphertext؛ غيّر أي حرف في Plaintext لمشاهدة تغير البتّات لحظياً.",
+    "confusion_hint": "كلما انخفض الارتباط الإحصائي ارتفع التشويش (High Confusion) بين النص الأصلي والمشفر.",
+    "status": {
+      "identical": "مطابق للـ Baseline (0%)",
+      "ideal_avalanche": "انتشار مثالي (~50%)",
+      "moderate_diffusion": "انتشار متوسط",
+      "low_diffusion": "انتشار ضعيف (<20%)",
+      "strong_transformation": "تغيير بتّات قوي",
+      "high_confusion": "تشويش عالٍ (High Confusion)",
+      "moderate_confusion": "تشويش متوسط",
+      "low_confusion": "تشويش منخفض (ارتباط خطي)"
+    }
+  },
+  "visuals": {
+    "playfair_matrix": "معاينة مصفوفة Playfair 5×5",
+    "hill_key_matrix": "مصفوفة المفتاح (K)",
+    "hill_inv_matrix": "المصفوفة المعكوسة (K⁻¹ mod 26)",
+    "hill_math": "حسابات المحدد والمعكوس mod 26",
+    "des_rounds": "البلوك الأول (64-بت) — 16 جولة Feistel",
+    "aes_states": "مصفوفة الحالة AES 4×4",
+    "rsa_params": "معاملات مفاتيح RSA"
+  },
+  "footer": {
+    "text": "معمل التشفير السيبراني — تنفيذ فعلي للخوارزميات السبع وتحليل Shannon's Diffusion & Confusion"
+  }
+}

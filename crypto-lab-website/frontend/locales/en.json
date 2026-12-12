@@ -1,0 +1,108 @@
+{
+  "nav": {
+    "home": "Home"
+  },
+  "decryption_time": "Decryption Time:",
+  "hero": {
+    "badge": "7 Algorithms • Step-by-Step Execution • Shannon's Diffusion & Confusion",
+    "title_prefix": "Interactive Cyber-Crypto",
+    "title_accent": "Analysis Laboratory",
+    "subtitle": "Execute 7 classical, symmetric, asymmetric, and hashing algorithms in real time while analyzing Shannon's Diffusion (Avalanche Effect) and Confusion (Plaintext-Ciphertext statistical correlation)."
+  },
+  "categories": {
+    "all": "All (7)",
+    "classical": "Classical Ciphers",
+    "symmetric": "Symmetric Encryption",
+    "asymmetric": "Asymmetric Encryption",
+    "hashing": "Integrity & Hashing"
+  },
+  "home": {
+    "search_placeholder": "Search algorithms...",
+    "open_tool": "Open Lab",
+    "no_results": "No matching algorithms found."
+  },
+  "modes": {
+    "encrypt": "Encrypt",
+    "decrypt": "Decrypt",
+    "hash": "Hash"
+  },
+  "workbench": {
+    "back": "Home",
+    "input_panel": "Input & Parameters",
+    "output_panel": "Output & Step Visualizer",
+    "key_box_title": "Key & Algorithm Settings",
+    "steps_panel": "Step-by-Step Mathematical Breakdown",
+    "input_text": "Plaintext / Ciphertext",
+    "input_placeholder": "Enter plaintext or ciphertext...",
+    "run": "Run / Execute",
+    "running": "Processing...",
+    "sample_data": "⚡ Sample Data",
+    "swap": "⇄ Swap",
+    "copy": "📋 Copy",
+    "copy_short": "Copy",
+    "copied": "Copied to clipboard!",
+    "no_steps": "Run the algorithm to view step-by-step details.",
+    "verify_match": "Hash verification PASSED: matches target digest.",
+    "verify_mismatch": "Hash verification FAILED: does not match target digest."
+  },
+  "params": {
+    "shift": "Shift (0–25)",
+    "keyword": "Keyword",
+    "matrix_size": "Matrix Size",
+    "hill_key": "Key Matrix Grid (2×2 or 3×3)",
+    "check_hill": "Check Invertibility (mod 26)",
+    "des_key": "8-Byte Key (or 16 Hex)",
+    "aes_key": "Key (Text or Hex)",
+    "aes_key_size": "Key Size",
+    "cipher_mode": "Mode",
+    "iv": "Initialization Vector (IV)",
+    "output_format": "Display Format",
+    "generate_key": "🎲 Random Key",
+    "rsa_bits": "Prime Bit Size",
+    "rsa_gen": "🔑 Generate Random Keys",
+    "rsa_p": "Prime p",
+    "rsa_q": "Prime q",
+    "rsa_n": "Modulus n = p × q",
+    "rsa_phi": "Totient φ(n)",
+    "rsa_e": "Public e",
+    "rsa_d": "Private d",
+    "hash_variant": "Hash Type",
+    "compare_hash": "Verify Against Digest (optional)"
+  },
+  "metrics": {
+    "title": "Shannon's Diffusion & Confusion Analysis",
+    "no_baseline": "Baseline: Waiting for 1st Run",
+    "using_baseline": "Baseline Ciphertext Active — Edit Plaintext",
+    "reset_baseline": "↺ Reset Baseline",
+    "baseline_cleared": "Baseline reset. Next run saves a new baseline.",
+    "change_rate": "Diffusion / Avalanche Effect",
+    "relationship": "Plaintext–Ciphertext Relation & Confusion",
+    "bits_changed": "bits changed",
+    "char_diff": "Char diff",
+    "stat_corr": "Statistical Correlation",
+    "avalanche_hint": "First run saves baselineCiphertext; edit any character in Plaintext to measure bit diffusion.",
+    "confusion_hint": "Lower statistical correlation indicates higher Shannon Confusion between Plaintext and Ciphertext.",
+    "status": {
+      "identical": "Identical to Baseline (0%)",
+      "ideal_avalanche": "Ideal Avalanche (~50%)",
+      "moderate_diffusion": "Moderate Diffusion",
+      "low_diffusion": "Low Diffusion (<20%)",
+      "strong_transformation": "Strong Bit Diffusion",
+      "high_confusion": "High Confusion",
+      "moderate_confusion": "Moderate Confusion",
+      "low_confusion": "Low Confusion"
+    }
+  },
+  "visuals": {
+    "playfair_matrix": "Playfair 5×5 Matrix Preview",
+    "hill_key_matrix": "Key Matrix (K)",
+    "hill_inv_matrix": "Inverse Matrix (K⁻¹ mod 26)",
+    "hill_math": "Modular Arithmetic Details",
+    "des_rounds": "First 64-bit Block — 16 Feistel Rounds",
+    "aes_states": "AES 4×4 State Matrix",
+    "rsa_params": "Generated RSA Key Parameters"
+  },
+  "footer": {
+    "text": "Cyber-Crypto Lab — Real-Time Encryption & Shannon Diffusion/Confusion Analysis"
+  }
+}

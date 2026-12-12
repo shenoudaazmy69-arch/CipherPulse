@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Lab — Cyber-Crypto Interactive Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="navbar-left">
+        <a href="index.html" class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9.5 11.5a2.5 2.5 0 1 1 5 0v2h-5v-2z"/>
+            </svg>
+          </div>
+          <div class="brand-text">Cyber<span>Crypto</span> Lab</div>
+        </a>
+      </div>
+      <nav class="nav-actions">
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle Language">
+          🌐 <span id="langLabel">العربية</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-i18n="hero.badge">7 Algorithms • Step-by-Step Execution • Shannon's Diffusion & Confusion</div>
+      <h1>
+        <span data-i18n="hero.title_prefix">Interactive Cyber-Crypto</span>
+        <span class="gradient-text" data-i18n="hero.title_accent">Analysis Laboratory</span>
+      </h1>
+      <p data-i18n="hero.subtitle">
+        Execute 7 classical, symmetric, asymmetric, and hashing algorithms in real time while analyzing Shannon's Diffusion (Avalanche Effect) and Confusion (Plaintext-Ciphertext statistical correlation).
+      </p>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter algorithms">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill-btn active" data-category="all" data-i18n="categories.all">All (7)</button>
+        <button class="pill-btn" data-category="classical" data-i18n="categories.classical">Classical Ciphers</button>
+        <button class="pill-btn" data-category="symmetric" data-i18n="categories.symmetric">Symmetric Encryption</button>
+        <button class="pill-btn" data-category="asymmetric" data-i18n="categories.asymmetric">Asymmetric Encryption</button>
+        <button class="pill-btn" data-category="hashing" data-i18n="categories.hashing">Integrity & Hashing</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="algoSearch" data-i18n-placeholder="home.search_placeholder" placeholder="Search algorithms..." />
+      </div>
+    </section>
+
+    <section id="algoGroups" class="algo-groups" aria-live="polite">
+      <!-- 4 Organized Groups populated dynamically by js/home.js -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" data-i18n="footer.text">
+      Cyber-Crypto Lab — Real-Time Encryption & Shannon Diffusion/Confusion Analysis
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

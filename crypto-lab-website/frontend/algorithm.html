@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber-Crypto Lab — Algorithm Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/metrics.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="navbar-left">
+        <a href="index.html" class="nav-link" id="backHomeBtn">
+          ← <span data-i18n="workbench.back">Home</span>
+        </a>
+        <div class="nav-algo-pill" id="navAlgoName">Loading...</div>
+      </div>
+      <nav class="nav-actions">
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Toggle Language">
+          🌐 <span id="langLabel">العربية</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="workbench-header">
+      <div>
+        <h1 class="workbench-title" id="algoTitle">Loading...</h1>
+        <p class="workbench-subtitle" id="algoSummary"></p>
+      </div>
+      <div class="algo-badge" id="algoBadge">...</div>
+    </section>
+
+    <!-- 2-Column Interactive Grid -->
+    <section class="workbench-grid">
+      <!-- Column 1: Input & Key Configuration -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">⚙️ <span data-i18n="workbench.input_panel">Input & Parameters</span></h2>
+          <div class="mode-switch" id="modeSwitch">
+            <button type="button" class="mode-btn active" data-mode="encrypt" id="btnModeEncrypt" data-i18n="modes.encrypt">Encrypt</button>
+            <button type="button" class="mode-btn" data-mode="decrypt" id="btnModeDecrypt" data-i18n="modes.decrypt">Decrypt</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputText">
+            <span data-i18n="workbench.input_text">Plaintext / Ciphertext</span>
+          </label>
+          <textarea id="inputText" class="form-control code-ltr" dir="ltr" data-i18n-placeholder="workbench.input_placeholder" placeholder="Enter plaintext or ciphertext..."></textarea>
+        </div>
+
+        <!-- Dynamic Key Box -->
+        <div class="key-box">
+          <div class="key-box-title">
+            <span>🔑 <span data-i18n="workbench.key_box_title">Key & Algorithm Settings</span></span>
+          </div>
+          <div id="dynamicParams"></div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="action-row">
+          <button type="button" id="runBtn" class="btn-primary" data-i18n="workbench.run">Run / Execute</button>
+          <button type="button" id="sampleBtn" class="btn-secondary btn-purple" data-i18n="workbench.sample_data">⚡ Sample Data</button>
+          <button type="button" id="resetBaselineBtn" class="btn-secondary" data-i18n="metrics.reset_baseline">↺ Reset Baseline</button>
+        </div>
+
+        <div id="errorBox" class="alert-error hidden"></div>
+        <div id="verifyBox" class="alert-success hidden"></div>
+      </div>
+
+      <!-- Column 2: Output & Step Visualizer -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">📤 <span data-i18n="workbench.output_panel">Output & Step Visualizer</span></h2>
+          <div style="display:flex;gap:0.45rem;">
+            <button type="button" id="swapBtn" class="btn-secondary btn-sm" data-i18n="workbench.swap">⇄ Swap</button>
+            <button type="button" id="copyBtn" class="btn-secondary btn-sm" data-i18n="workbench.copy">📋 Copy</button>
+          </div>
+        </div>
+
+        <div id="outputBox" class="output-box" dir="ltr" aria-live="polite">—</div>
+
+        <div id="decrypt-time-badge" class="decrypt-time-badge hidden">
+          <span class="badge-icon">⏱</span>
+          <span data-i18n="decryption_time">Decryption Time:</span>
+          <strong id="decrypt-time-value" class="mono-text">0.00 ms</strong>
+        </div>
+
+        <div id="altFormats" class="alt-formats hidden">
+          <div class="alt-format-row" id="hexRow">
+            <span class="alt-format-tag">HEX</span>
+            <span class="alt-format-val" id="hexVal"></span>
+            <button type="button" class="btn-secondary btn-sm copy-alt" data-target="hexVal" data-i18n="workbench.copy_short">Copy</button>
+          </div>
+          <div class="alt-format-row" id="b64Row">
+            <span class="alt-format-tag">BASE64</span>
+            <span class="alt-format-val" id="b64Val"></span>
+            <button type="button" class="btn-secondary btn-sm copy-alt" data-target="b64Val" data-i18n="workbench.copy_short">Copy</button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Accordion -->
+        <details class="steps-accordion" open>
+          <summary>
+            <span>🔍 <span data-i18n="workbench.steps_panel">Step-by-Step Mathematical Breakdown</span></span>
+            <span class="algo-badge" id="stepsCount">0</span>
+          </summary>
+          <div class="steps-accordion-body">
+            <div id="visualExtras" class="visual-extras"></div>
+            <div id="stepsContainer" class="steps-grid"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Dual Mathematical Metrics Bars Below the 2 Columns -->
+    <section class="metrics-section" id="metricsCard">
+      <div class="metrics-header">
+        <div class="metrics-title">📊 <span data-i18n="metrics.title">Shannon's Diffusion & Confusion Analysis</span></div>
+        <div class="baseline-controls">
+          <span class="baseline-badge" id="baselineBadge" data-i18n="metrics.no_baseline">Baseline: Ready</span>
+        </div>
+      </div>
+
+      <div class="metrics-bars-grid">
+        <!-- Bar 1: Diffusion / Avalanche Effect -->
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name" data-i18n="metrics.change_rate">Diffusion / Avalanche Effect</span>
+            <span class="metric-value-group">
+              <span class="metric-percent" id="changeRateVal">0.00%</span>
+              <span class="metric-tag" id="changeRateTag">—</span>
+            </span>
+          </div>
+          <div class="progress-track" title="50% marker = Ideal Avalanche Effect">
+            <div class="ideal-marker"></div>
+            <div class="progress-fill avalanche low" id="changeRateBar"></div>
+          </div>
+          <div class="metric-substats">
+            <span id="changeRateFraction">0 / 0 bits changed</span>
+            <span id="changeRateChar">Char diff: 0.00%</span>
+          </div>
+          <div class="metric-explain" id="changeRateExplain" data-i18n="metrics.avalanche_hint">
+            First run saves Baseline Ciphertext; edit any character in Plaintext to measure bit diffusion.
+          </div>
+        </div>
+
+        <!-- Bar 2: Plaintext-Ciphertext Relation & Confusion -->
+        <div class="metric-item">
+          <div class="metric-top">
+            <span class="metric-name" data-i18n="metrics.relationship">Plaintext–Ciphertext Relation & Confusion</span>
+            <span class="metric-value-group">
+              <span class="metric-percent secondary" id="relationVal">0.00%</span>
+              <span class="metric-tag" id="relationTag">—</span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill relationship" id="relationBar"></div>
+          </div>
+          <div class="metric-substats">
+            <span id="relationCorrText">0.00% Statistical Correlation</span>
+            <span id="relationEntropyText">Entropy: 0.000 / 8 bits</span>
+          </div>
+          <div class="metric-explain" id="relationExplain" data-i18n="metrics.confusion_hint">
+            Lower correlation means higher Shannon Confusion between Plaintext and Ciphertext.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="footer">
+    <div class="container" data-i18n="footer.text">
+      Cyber-Crypto Lab — Real-Time Encryption & Shannon Diffusion/Confusion Analysis
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/metrics-bar.js"></script>
+  <script src="js/algorithm.js"></script>
+</body>
+</html>
